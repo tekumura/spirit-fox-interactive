@@ -1,0 +1,315 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #0a0e14;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    touch-action: none;
+}
+
+#loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #0a0e14 0%, #1a1e2e 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1), visibility 1.2s;
+}
+
+.fox-icon {
+    width: 100px;
+    height: 100px;
+    fill: none;
+    stroke: #ff5500;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 0 8px rgba(255, 85, 0, 0.6));
+}
+
+.fox-path {
+    stroke-dasharray: 400;
+    stroke-dashoffset: 400;
+    animation: draw 3s ease-in-out infinite alternate;
+}
+
+@keyframes draw {
+    0% { stroke-dashoffset: 400; opacity: 0.2; }
+    50% { opacity: 1; }
+    100% { stroke-dashoffset: 0; opacity: 0.8; }
+}
+
+.loader-hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+#canvas-container {
+    width: 100%;
+    height: 100%;
+    outline: none;
+}
+
+.ui-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 100;
+}
+
+.header-bar {
+    position: absolute;
+    top: 40px;
+    right: 50px;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    pointer-events: all;
+}
+
+.lang-switch {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: color 0.3s;
+    text-transform: uppercase;
+}
+
+.lang-switch:hover {
+    color: #ff8c00;
+}
+
+.github-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #fff;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+}
+
+.github-link svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.github-link:hover {
+    border-color: #ff8c00;
+    background: rgba(255, 140, 0, 0.1);
+    color: #ff8c00;
+    transform: translateY(-2px);
+}
+
+.github-link:hover svg {
+    transform: rotate(360deg);
+}
+
+.title-section {
+    position: absolute;
+    bottom: 60px;
+    left: 50px;
+    pointer-events: none;
+    opacity: 0;
+    animation: fadeInTitle 1s forwards 1.0s;
+}
+
+@keyframes fadeInTitle {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.title-main {
+    font-size: 64px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: -2px;
+    line-height: 1;
+    text-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.title-sub {
+    font-size: 14px;
+    color: #ff8c00;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-top: 10px;
+    font-weight: 600;
+}
+
+.nav-left {
+    position: absolute;
+    top: 40px;
+    left: 50px;
+    pointer-events: all;
+}
+
+.nav-item {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    padding-bottom: 5px;
+}
+
+.nav-item:hover {
+    color: #ff8c00;
+}
+
+.nav-item::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: #ff8c00;
+    transition: width 0.3s ease;
+}
+
+.nav-item:hover::after { width: 100%; }
+
+.hint {
+    position: absolute;
+    bottom: 30px;
+    right: 50px;
+    color: rgba(255, 255, 255, 0.3);
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-align: right;
+}
+
+.modal {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -45%) scale(0.95);
+    background: rgba(10, 14, 20, 0.95);
+    border: 1px solid rgba(255, 140, 0, 0.2);
+    border-radius: 16px;
+    padding: 40px;
+    max-width: 500px;
+    width: 90%;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    backdrop-filter: blur(20px);
+    z-index: 200;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+}
+
+.modal.active {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+    pointer-events: all;
+}
+
+.modal-title {
+    font-size: 24px;
+    color: #ff8c00;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+.modal-content {
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+.modal-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: 0.3s;
+}
+
+.modal-close:hover { opacity: 1; transform: rotate(90deg); }
+
+.modal-close::before, .modal-close::after {
+    content: ''; position: absolute; top: 50%; left: 50%;
+    width: 16px; height: 2px; background: #fff;
+}
+.modal-close::before { transform: translate(-50%, -50%) rotate(45deg); }
+.modal-close::after { transform: translate(-50%, -50%) rotate(-45deg); }
+
+.custom-cursor {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    border: 2px solid rgba(255, 140, 0, 0.8);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.15s ease, border-color 0.2s;
+    mix-blend-mode: difference;
+}
+
+.custom-cursor.hovered {
+    transform: translate(-50%, -50%) scale(4);
+    border-color: rgba(255, 255, 255, 0.4);
+    background: rgba(255, 140, 0, 0.1);
+}
+
+@media (max-width: 768px) {
+    .nav-left { top: 25px; left: 25px; }
+    .header-bar { top: 25px; right: 25px; gap: 15px; }
+    
+    .title-section { 
+        bottom: 80px; 
+        left: 25px; 
+    }
+    
+    .title-main { font-size: 42px; }
+    .title-sub { font-size: 11px; }
+    
+    .hint { 
+        bottom: 30px; 
+        right: auto; 
+        left: 25px; 
+        text-align: left;
+        opacity: 0.7;
+    }
+    
+    .modal { padding: 30px 25px; }
+    .modal-content { font-size: 14px; }
+    
+    .custom-cursor { display: none; }
+    
+    .nav-item, .lang-switch { padding: 10px; margin: -10px; }
+}
